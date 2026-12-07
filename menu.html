@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+
+    <title>Cheeeese Burger | Menu</title>
+
+    <link rel="stylesheet" href="menu.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Cheeeese<span>Burger.</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="menu.html" class="active">Menu</a></li>
+
+                <li><a href="booking.html">Book a Table</a></li>
+
+                <li><a href="contact.html">About & Contact</a></li>
+
+                <li>
+                    <a href="cart.html" class="cart-button">
+                        <svg width="23" height="23"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8">
+
+                            <path d="M2 3h3l3 13h11l3-10H6"/>
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="19" cy="21" r="1"/>
+                        </svg>
+
+                        Shopping Cart
+                        <span id="cartCount">0</span>
+                    </a>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- Menu Introduction -->
+
+    <section class="menu-heading">
+
+        <p class="subtitle">FRESH. JUICY. CHEEEESY.</p>
+
+        <h1>Explore Our <span>Menu.</span></h1>
+
+        <p>
+            From our signature burgers to your own creations.
+            There's something for every craving.
+        </p>
+
+    </section>
+
+    <!-- Menu Categories -->
+
+    <div class="menu-categories">
+
+        <a href="#burgers">Burgers</a>
+
+        <a href="#sides">Sides</a>
+
+        <a href="#drinks">Drinks</a>
+
+        <a href="#build-burger" class="build-button">
+            Build Your Own Burger
+        </a>
+
+    </div>
+
+    <!-- Burger Menu -->
+
+    <section class="menu-section" id="burgers">
+
+        <h2>Signature Burgers</h2>
+
+        <div class="menu-grid">
+
+            <article class="menu-card">
+
+                <h3>Classic Cheeeese</h3>
+
+                <p>
+                    Grilled beef, melted cheddar, fresh lettuce,
+                    tomatoes and our signature house sauce.
+                </p>
+
+                <span class="price">€7.50</span>
+
+                <button onclick="addItem('Classic Cheeeese', 7.50)">
+                    Add to Cart
+                </button>
+
+            </article>
+
+            <article class="menu-card">
+
+                <h3>Double Trouble</h3>
+
+                <p>
+                    Double grilled beef patties, double cheddar
+                    and extra cheeesy goodness.
+                </p>
+
+                <span class="price">€10.50</span>
+
+                <button onclick="addItem('Double Trouble', 10.50)">
+                    Add to Cart
+                </button>
+
+            </article>
+
+            <article class="menu-card">
+
+                <h3>Bacon Beast</h3>
+
+                <p>
+                    Juicy beef, crispy bacon, melted cheddar
+                    and smoky house sauce.
+                </p>
+
+                <span class="price">€9.50</span>
+
+                <button onclick="addItem('Bacon Beast', 9.50)">
+                    Add to Cart
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- Sides -->
+
+    <section class="menu-section" id="sides">
+
+        <h2>Something on the Side</h2>
+
+        <div class="menu-grid">
+
+            <article class="menu-card">
+
+                <h3>Classic Fries</h3>
+                <p>Golden and crispy salted fries.</p>
+
+                <span class="price">€3.00</span>
+
+                <button onclick="addItem('Classic Fries', 3.00)">
+                    Add to Cart
+                </button>
+
+            </article>
+
+            <article class="menu-card">
+
+                <h3>Cheeesy Fries</h3>
+                <p>Crispy fries covered in melted cheese.</p>
+
+                <span class="price">€4.50</span>
+
+                <button onclick="addItem('Cheeesy Fries', 4.50)">
+                    Add to Cart
+                </button>
+
+            </article>
+
+            <article class="menu-card">
+
+                <h3>Onion Rings</h3>
+                <p>Golden battered crispy onion rings.</p>
+
+                <span class="price">€3.50</span>
+
+                <button onclick="addItem('Onion Rings', 3.50)">
+                    Add to Cart
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- Drinks -->
+
+    <section class="menu-section" id="drinks">
+
+        <h2>Refresh Yourself</h2>
+
+        <div class="menu-grid">
+
+            <article class="menu-card">
+
+                <h3>Coca-Cola</h3>
+                <p>330ml</p>
+
+                <span class="price">€2.00</span>
+
+                <button onclick="addItem('Coca-Cola', 2.00)">
+                    Add to Cart
+                </button>
+
+            </article>
+
+            <article class="menu-card">
+
+                <h3>Sprite</h3>
+                <p>330ml</p>
+
+                <span class="price">€2.00</span>
+
+                <button onclick="addItem('Sprite', 2.00)">
+                    Add to Cart
+                </button>
+
+            </article>
+
+            <article class="menu-card">
+
+                <h3>Water</h3>
+                <p>500ml</p>
+
+                <span class="price">€1.50</span>
+
+                <button onclick="addItem('Water', 1.50)">
+                    Add to Cart
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- Interactive Burger Builder -->
+
+    <section class="builder-section" id="build-burger">
+
+        <p class="subtitle">YOUR BURGER. YOUR RULES.</p>
+
+        <h2>Build Your Own <span>Burger.</span></h2>
+
+        <p>
+            Choose your ingredients, name your creation,
+            save it and share it with your friends.
+        </p>
+
+        <iframe
+            src="buildaburger.html"
+            title="Interactive Burger Builder"
+            class="burger-builder-frame">
+        </iframe>
+
+    </section>
+
+    <!-- Notification -->
+
+    <div id="notification" role="status"></div>
+
+    <!-- Footer -->
+
+    <footer>
+        <p>© 2026 Cheeeese Burger. All rights reserved.</p>
+    </footer>
+
+    <script>
+
+        function getCart() {
+            try {
+                const cart = JSON.parse(
+                    localStorage.getItem("cart") || "[]"
+                );
+
+                return Array.isArray(cart) ? cart : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function addItem(name, price) {
+
+            let cart = getCart();
+
+            let existingItem = cart.find(
+                item => item.name === name &&
+                item.type === "menu-item"
+            );
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: Date.now(),
+                    name: name,
+                    price: price,
+                    quantity: 1,
+                    type: "menu-item"
+                });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            updateCartCount();
+
+            const notification =
+                document.getElementById("notification");
+
+            notification.textContent =
+                name + " added to your cart!";
+
+            notification.classList.add("show");
+
+            clearTimeout(window.notificationTimer);
+
+            window.notificationTimer = setTimeout(() => {
+                notification.classList.remove("show");
+            }, 2500);
+        }
+
+        function updateCartCount() {
+
+            let cart = getCart();
+
+            let total = cart.reduce(
+                (sum, item) => sum + (Number(item.quantity) || 1),
+                0
+            );
+
+            document.getElementById("cartCount").textContent = total;
+        }
+
+        window.addEventListener("storage", updateCartCount);
+
+        window.addEventListener("pageshow", updateCartCount);
+
+        updateCartCount();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cheeeese Burger | Build Your Burger</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            background: #14100d;
+            color: #ffffff;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 6%;
+            background: #100d0b;
+            border-bottom: 1px solid #392e24;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 0.9;
+        }
+
+        .logo span {
+            color: #ffc629;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover,
+        nav .active {
+            color: #ffc629;
+        }
+
+        /* Main layout */
+
+        .container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 45px 6%;
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 40px;
+        }
+
+        .subtitle {
+            color: #ffc629;
+            letter-spacing: 5px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: clamp(38px, 5vw, 70px);
+            line-height: 1;
+            margin: 15px 0;
+        }
+
+        h1 span {
+            color: #ffc629;
+        }
+
+        .description {
+            color: #c9bfb5;
+            font-size: 17px;
+        }
+
+        /* Burger preview */
+
+        .burger-stage {
+            min-height: 390px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 10px;
+            background: radial-gradient(ellipse,
+                    #68401e 0%,
+                    #302017 40%,
+                    transparent 72%);
+        }
+
+        #burger {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            filter: drop-shadow(0 20px 15px #0008);
+        }
+
+        .burger-layer {
+            width: 100%;
+            position: relative;
+            line-height: 0;
+            margin-top: -5px;
+            animation: appear 0.25s ease;
+        }
+
+        .burger-layer svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .burger-shadow {
+            width: 85%;
+            height: 20px;
+            border-radius: 50%;
+            background: #000;
+            filter: blur(12px);
+            opacity: 0.7;
+        }
+
+        /* Panels */
+
+        .panel {
+            background: linear-gradient(145deg,
+                    #30251d,
+                    #1d1712);
+            border: 1px solid #594737;
+            border-radius: 24px;
+            padding: 25px;
+        }
+
+        h2 {
+            font-size: 30px;
+            margin: 0 0 20px;
+        }
+
+        /* Ingredients */
+
+        .ingredient {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #18130f;
+            border: 1px solid #3c3025;
+            border-radius: 13px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .ingredient-picture {
+            width: 75px;
+            flex-shrink: 0;
+        }
+
+        .ingredient-picture svg {
+            width: 100%;
+            height: auto;
+        }
+
+        .ingredient-name {
+            flex: 1;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .ingredient-price {
+            display: block;
+            font-size: 13px;
+            color: #b7a99a;
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        .quantity {
+            min-width: 15px;
+            text-align: center;
+        }
+
+        .quantity-btn {
+            width: 34px;
+            height: 34px;
+            border: 1px solid #ffc629;
+            border-radius: 9px;
+            background: transparent;
+            color: #ffc629;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .quantity-btn:hover {
+            background: #ffc629;
+            color: #17110b;
+        }
+
+        .quantity-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .included {
+            padding: 15px;
+            background: #ffc62915;
+            border: 1px solid #ffc62955;
+            border-radius: 12px;
+            color: #ffc629;
+            margin-top: 20px;
+        }
+
+        /* Name and price */
+
+        .name-price {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .name-field {
+            flex: 1;
+            min-width: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #806b50;
+            background: #17120e;
+            color: white;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: 2px solid #ffc629;
+        }
+
+        .price {
+            color: #ffc629;
+            font-size: 38px;
+            font-weight: 800;
+        }
+
+        /* Buttons */
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 13px 18px;
+            border: 1px solid #ffc629;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: #ffc629;
+            color: #17110b;
+        }
+
+        .primary:hover {
+            background: #ffe083;
+            transform: translateY(-2px);
+        }
+
+        .secondary {
+            background: transparent;
+            color: white;
+            border-color: #79664d;
+        }
+
+        .secondary:hover {
+            border-color: #ffc629;
+            color: #ffc629;
+        }
+
+        #message {
+            color: #ffc629;
+            font-size: 14px;
+            min-height: 20px;
+            margin-bottom: 0;
+        }
+
+        #shareLink {
+            margin-top: 12px;
+        }
+
+        .cart-count {
+            background: #ffc629;
+            color: black;
+            border-radius: 50%;
+            padding: 4px 9px;
+            font-size: 12px;
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 950px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .burger-stage {
+                min-height: 300px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px 4%;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+            .ingredient-picture {
+                width: 48px;
+            }
+
+            .ingredient-name {
+                font-size: 14px;
+            }
+
+            .ingredient {
+                gap: 8px;
+            }
+
+            nav ul {
+                gap: 14px;
+                font-size: 14px;
+            }
+
+            .price {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <nav>
+        <div class="logo">
+            Cheeeese<br>
+            <span>Burger®</span>
+        </div>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li>
+                <a href="burger-builder.html" class="active">
+                    Build Your Burger
+                </a>
+            </li>
+            <li><a href="booking.html">Book a Table</a></li>
+            <li><a href="contact.html">About & Contact</a></li>
+            <li>
+                <a href="cart.html">
+                    Cart <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
+        <!-- Burger preview -->
+
+        <section>
+            <div class="subtitle">BUILD YOUR BURGER</div>
+
+            <h1>Stack it <span>your way.</span></h1>
+
+            <p class="description">
+                Create, customise, save and share your perfect burger.
+            </p>
+
+            <div class="burger-stage">
+                <div id="burger"></div>
+            </div>
+
+            <div class="panel">
+
+                <div class="name-price">
+
+                    <div class="name-field">
+                        <label for="burgerName">
+                            Your Burger Name
+                        </label>
+
+                        <input type="text" id="burgerName" maxlength="50" placeholder="The Cheeesy Beast">
+                    </div>
+
+                    <div>
+                        <label>Total Price</label>
+                        <div class="price" id="totalPrice">€0.00</div>
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+
+                    <button class="btn primary" onclick="saveBurger()">
+                        ♡ Save Burger
+                    </button>
+
+                    <button class="btn primary" onclick="addToCart()">
+                        Add to Cart
+                    </button>
+
+                    <button class="btn secondary" onclick="shareBurger()">
+                        Share
+                    </button>
+
+                    <button class="btn secondary" onclick="copyLink()">
+                        Copy Link
+                    </button>
+
+                    <button class="btn secondary" onclick="loadBurger()">
+                        Load Saved Burger
+                    </button>
+
+                    <button class="btn secondary" onclick="resetBurger()">
+                        Start Again
+                    </button>
+
+                </div>
+
+                <p id="message" role="status"></p>
+
+                <input id="shareLink" readonly hidden>
+
+            </div>
+        </section>
+
+        <!-- Ingredient selector -->
+
+        <section class="panel">
+
+            <h2>Choose Your Ingredients</h2>
+
+            <div id="ingredients"></div>
+
+            <div class="included">
+                Golden Brioche Buns — Included (€2.00)
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        /* Ingredient information */
+
+        const ingredients = [
+            { id: "beef", name: "Grilled Beef Patty", price: 2.50 },
+            { id: "cheese", name: "Melted Cheddar", price: 0.80 },
+            { id: "bacon", name: "Crispy Bacon", price: 1.20 },
+            { id: "lettuce", name: "Fresh Lettuce", price: 0.40 },
+            { id: "tomato", name: "Juicy Tomatoes", price: 0.50 },
+            { id: "onion", name: "Red Onions", price: 0.40 },
+            { id: "pickles", name: "Crunchy Pickles", price: 0.40 },
+            { id: "sauce", name: "House Sauce", price: 0.50 }
+        ];
+
+        let quantities = {
+            beef: 1,
+            cheese: 1,
+            bacon: 1,
+            lettuce: 1,
+            tomato: 1,
+            onion: 0,
+            pickles: 0,
+            sauce: 1
+        };
+
+        let svgCount = 0;
+
+        /* Embedded ingredient illustrations */
+
+        function ingredientSVG(type) {
+
+            const uid = "graphic" + svgCount++;
+            let height = 50;
+            let artwork = "";
+
+            function gradient(name, colors) {
+                return `
+                    <linearGradient id="${uid}${name}"
+                        x1="0" y1="0" x2="0" y2="1">
+                        ${colors.map((color, i) => `
+                            <stop offset="${i / (colors.length - 1) * 100}%"
+                                stop-color="${color}"/>
+                        `).join("")}
+                    </linearGradient>
+                `;
+            }
+
+            function fill(name) {
+                return `url(#${uid}${name})`;
+            }
+
+            let defs = "";
+
+            /* Golden sesame top bun */
+
+            if (type === "top") {
+
+                height = 150;
+
+                defs += gradient("bun", [
+                    "#ffe0a0",
+                    "#eaa14b",
+                    "#bc5914",
+                    "#73300c"
+                ]);
+
+                defs += gradient("edge", [
+                    "#ffe2a4",
+                    "#c77b32"
+                ]);
+
+                artwork = `
+                    <path d="M20 130
+                        C12 70 65 12 145 5
+                        C245 -10 360 28 380 110
+                        Q390 143 350 145
+                        L48 145 Q20 143 20 130Z"
+                        fill="${fill("bun")}"/>
+
+                    <path d="M35 105
+                        Q55 30 170 15
+                        Q260 0 330 55
+                        Q220 10 110 50Z"
+                        fill="#fff1bf" opacity=".23"/>
+
+                    <path d="M24 128
+                        Q200 145 377 126
+                        L373 141 Q200 157 28 141Z"
+                        fill="${fill("edge")}"/>
+
+                    ${Array.from({ length: 65 }, (_, i) => {
+
+                    const x = 55 + (i * 43) % 290;
+                    const y = 30 + (i * 17) % 85;
+
+                    return `
+                            <ellipse cx="${x}" cy="${y}"
+                                rx="4.5" ry="1.8"
+                                transform="rotate(${i * 37} ${x} ${y})"
+                                fill="#fff0bd"
+                                stroke="#bc823c"
+                                stroke-width=".6"/>
+                        `;
+                }).join("")}
+                `;
+            }
+
+            /* Bottom brioche bun */
+
+            if (type === "bottom") {
+
+                height = 65;
+
+                defs += gradient("bottom", [
+                    "#ffdb8d",
+                    "#d88c35",
+                    "#91420e"
+                ]);
+
+                artwork = `
+                    <path d="M24 6
+                        Q200 -5 376 6
+                        L369 36
+                        Q355 63 200 63
+                        Q45 63 30 36Z"
+                        fill="${fill("bottom")}"/>
+
+                    <ellipse cx="200" cy="8"
+                        rx="174" ry="8"
+                        fill="#efb967"/>
+
+                    <path d="M45 42 Q200 64 355 42"
+                        fill="none" stroke="#743309"
+                        stroke-width="4" opacity=".5"/>
+                `;
+            }
+
+            /* Grilled beef patty */
+
+            if (type === "beef") {
+
+                height = 62;
+
+                defs += gradient("meat", [
+                    "#8f5431",
+                    "#59301d",
+                    "#2c140c"
+                ]);
+
+                artwork = `
+                    <path d="M28 12
+                        Q55 0 80 7
+                        Q110 -2 140 5
+                        Q190 -2 220 5
+                        Q270 -3 310 7
+                        Q355 0 378 15
+                        L380 43
+                        Q365 60 330 55
+                        Q280 65 240 57
+                        Q190 65 150 57
+                        Q90 65 45 53
+                        Q20 50 22 30Z"
+                        fill="${fill("meat")}"/>
+
+                    ${Array.from({ length: 180 }, (_, i) => `
+                        <ellipse
+                            cx="${32 + (i * 67) % 338}"
+                            cy="${12 + (i * 23) % 38}"
+                            rx="${2 + i % 4}"
+                            ry="${1 + i % 3}"
+                            fill="${i % 3 === 0 ? "#d09a61" : "#1d100b"}"
+                            opacity=".45"/>
+                    `).join("")}
+
+                    ${Array.from({ length: 8 }, (_, i) => `
+                        <path d="M${45 + i * 40} 10
+                            l25 32"
+                            stroke="#1b0e08"
+                            stroke-width="6"
+                            opacity=".65"
+                            stroke-linecap="round"/>
+                    `).join("")}
+                `;
+            }
+
+            /* Melted cheddar */
+
+            if (type === "cheese") {
+
+                height = 37;
+
+                defs += gradient("cheese", [
+                    "#ffe375",
+                    "#ffbb16",
+                    "#e98200"
+                ]);
+
+                artwork = `
+                    <path d="M15 5
+                        Q100 -3 200 3
+                        Q300 -3 385 6
+                        L365 18
+                        Q350 22 335 18
+                        Q310 14 300 31
+                        Q290 44 275 29
+                        L255 17
+                        Q220 12 205 23
+                        Q190 40 170 25
+                        L150 16
+                        Q100 10 85 25
+                        Q70 37 55 21Z"
+                        fill="${fill("cheese")}"/>
+
+                    <path d="M25 6 Q200 0 375 7"
+                        fill="none"
+                        stroke="#fff1a3"
+                        stroke-width="4"
+                        opacity=".65"/>
+                `;
+            }
+
+            /* Crispy bacon */
+
+            if (type === "bacon") {
+
+                height = 42;
+
+                defs += gradient("bacon", [
+                    "#e98a4e",
+                    "#b33d18",
+                    "#68200e"
+                ]);
+
+                artwork = `
+                    <path d="M8 14
+                        Q35 -5 70 12
+                        T140 12 T210 12
+                        T280 12 T350 12
+                        L390 9 L382 31
+                        Q350 45 320 28
+                        T250 28 T180 28
+                        T110 28 T40 28
+                        L10 34Z"
+                        fill="${fill("bacon")}"/>
+
+                    <path d="M15 17
+                        Q35 2 70 19
+                        T140 19 T210 19
+                        T280 19 T350 19
+                        L380 15"
+                        fill="none"
+                        stroke="#f4b77c"
+                        stroke-width="6"
+                        opacity=".8"/>
+
+                    <path d="M15 29
+                        Q45 14 75 29
+                        T145 29 T215 29
+                        T285 29 T355 29"
+                        fill="none"
+                        stroke="#70200d"
+                        stroke-width="3"/>
+                `;
+            }
+
+            /* Fresh lettuce */
+
+            if (type === "lettuce") {
+
+                height = 45;
+
+                defs += gradient("lettuce", [
+                    "#c2e94b",
+                    "#6ca51e",
+                    "#2b570e"
+                ]);
+
+                artwork = `
+                    <path d="M15 10
+                        Q30 -5 50 8
+                        Q70 -8 90 8
+                        Q110 -5 130 8
+                        Q150 -7 170 8
+                        Q190 -7 210 8
+                        Q230 -7 250 8
+                        Q270 -7 290 8
+                        Q310 -7 330 8
+                        Q355 -6 385 10
+                        Q405 23 380 28
+                        Q370 48 350 31
+                        Q330 50 310 33
+                        Q290 50 270 32
+                        Q250 49 230 32
+                        Q210 50 190 32
+                        Q170 50 150 32
+                        Q130 50 110 32
+                        Q90 50 70 32
+                        Q50 48 30 30
+                        Q0 35 15 10Z"
+                        fill="${fill("lettuce")}"/>
+
+                    ${Array.from({ length: 18 }, (_, i) => `
+                        <path d="M${20 + i * 20} 10
+                            q-10 15 5 24"
+                            stroke="#d3ed7b"
+                            stroke-width="2"
+                            fill="none"
+                            opacity=".5"/>
+                    `).join("")}
+                `;
+            }
+
+            /* Juicy tomato slices */
+
+            if (type === "tomato") {
+
+                height = 38;
+
+                defs += gradient("tomato", [
+                    "#ff7450",
+                    "#d92d16",
+                    "#9a140a"
+                ]);
+
+                artwork = `
+                    <rect x="22" y="6"
+                        width="356" height="28"
+                        rx="14"
+                        fill="${fill("tomato")}"/>
+
+                    <ellipse cx="200" cy="8"
+                        rx="176" ry="8"
+                        fill="#f35b39"/>
+
+                    ${Array.from({ length: 20 }, (_, i) => `
+                        <ellipse
+                            cx="${40 + i * 16}"
+                            cy="${6 + i % 4}"
+                            rx="4" ry="2"
+                            fill="#ffe5a0"
+                            opacity=".75"/>
+                    `).join("")}
+
+                    <path d="M35 16 Q200 9 365 16"
+                        stroke="#ff9d76"
+                        stroke-width="3"
+                        fill="none"
+                        opacity=".6"/>
+                `;
+            }
+
+            /* Red onion rings */
+
+            if (type === "onion") {
+
+                height = 29;
+
+                artwork = `
+                    ${[85, 200, 315].map(x => `
+                        <ellipse cx="${x}" cy="14"
+                            rx="67" ry="10"
+                            fill="#d58bc1"
+                            stroke="#783369"
+                            stroke-width="4"/>
+
+                        <ellipse cx="${x}" cy="13"
+                            rx="48" ry="5"
+                            fill="#f4cce8"/>
+
+                        <ellipse cx="${x}" cy="13"
+                            rx="33" ry="3"
+                            fill="#a95491"/>
+                    `).join("")}
+                `;
+            }
+
+            /* Pickle slices */
+
+            if (type === "pickles") {
+
+                height = 28;
+
+                defs += gradient("pickle", [
+                    "#b5c75b",
+                    "#6c8c2b",
+                    "#3c5619"
+                ]);
+
+                artwork = `
+                    ${[65, 155, 245, 335].map(x => `
+                        <ellipse cx="${x}" cy="14"
+                            rx="48" ry="12"
+                            fill="${fill("pickle")}"
+                            stroke="#435d1b"
+                            stroke-width="2"/>
+
+                        <ellipse cx="${x}" cy="11"
+                            rx="34" ry="6"
+                            fill="#b9ce70"/>
+
+                        <path d="M${x - 18} 11 h36"
+                            stroke="#dce8a4"
+                            stroke-width="3"
+                            stroke-dasharray="3 5"/>
+                    `).join("")}
+                `;
+            }
+
+            /* Creamy house sauce */
+
+            if (type === "sauce") {
+
+                height = 34;
+
+                defs += gradient("sauce", [
+                    "#ffdb9c",
+                    "#e9a365",
+                    "#c87b40"
+                ]);
+
+                artwork = `
+                    <path d="M25 5
+                        Q200 -5 375 5
+                        L370 14
+                        Q345 22 325 12
+                        Q305 5 290 18
+                        Q280 40 265 25
+                        Q250 10 220 13
+                        Q190 10 180 22
+                        Q165 39 150 20
+                        Q125 10 100 15
+                        Q75 30 55 17
+                        L25 13Z"
+                        fill="${fill("sauce")}"/>
+
+                    <path d="M35 5 Q200 0 365 5"
+                        stroke="#fff0c7"
+                        stroke-width="3"
+                        fill="none"
+                        opacity=".7"/>
+                `;
+            }
+
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 400 ${height}"
+                    role="img"
+                    aria-label="${type}">
+
+                    <defs>
+                        ${defs}
+                    </defs>
+
+                    ${artwork}
+
+                </svg>
+            `;
+        }
+
+        /* Display burger */
+
+        function renderBurger() {
+
+            const burger = document.getElementById("burger");
+
+            burger.innerHTML = "";
+
+            const layers = ["top"];
+
+            const stackingOrder = [
+                "sauce",
+                "bacon",
+                "cheese",
+                "beef",
+                "onion",
+                "tomato",
+                "pickles",
+                "lettuce"
+            ];
+
+            stackingOrder.forEach(id => {
+
+                for (let i = 0; i < quantities[id]; i++) {
+                    layers.push(id);
+                }
+
+            });
+
+            layers.push("bottom");
+
+            layers.forEach(type => {
+
+                const layer = document.createElement("div");
+
+                layer.className = "burger-layer";
+                layer.innerHTML = ingredientSVG(type);
+
+                burger.appendChild(layer);
+
+            });
+
+            const shadow = document.createElement("div");
+
+            shadow.className = "burger-shadow";
+
+            burger.appendChild(shadow);
+
+            updatePrice();
+        }
+
+        /* Display ingredient controls */
+
+        function renderIngredients() {
+
+            const list = document.getElementById("ingredients");
+
+            list.innerHTML = "";
+
+            ingredients.forEach(item => {
+
+                const row = document.createElement("div");
+
+                row.className = "ingredient";
+
+                row.innerHTML = `
+                    <div class="ingredient-picture">
+                        ${ingredientSVG(item.id)}
+                    </div>
+
+                    <div class="ingredient-name">
+                        ${item.name}
+
+                        <span class="ingredient-price">
+                            + €${item.price.toFixed(2)}
+                        </span>
+                    </div>
+
+                    <button class="quantity-btn"
+                        aria-label="Remove ${item.name}"
+                        onclick="changeQuantity('${item.id}', -1)"
+                        ${quantities[item.id] === 0 ? "disabled" : ""}>
+                        −
+                    </button>
+
+                    <span class="quantity">
+                        ${quantities[item.id]}
+                    </span>
+
+                    <button class="quantity-btn"
+                        aria-label="Add ${item.name}"
+                        onclick="changeQuantity('${item.id}', 1)"
+                        ${quantities[item.id] >= 5 ? "disabled" : ""}>
+                        +
+                    </button>
+                `;
+
+                list.appendChild(row);
+
+            });
+        }
+
+        /* Add or remove ingredients */
+
+        function changeQuantity(id, amount) {
+
+            quantities[id] = Math.max(
+                0,
+                Math.min(5, quantities[id] + amount)
+            );
+
+            renderBurger();
+            renderIngredients();
+        }
+
+        /* Calculate total */
+
+        function calculatePrice() {
+
+            let total = 2.00;
+
+            ingredients.forEach(item => {
+                total += item.price * quantities[item.id];
+            });
+
+            return Number(total.toFixed(2));
+        }
+
+        function updatePrice() {
+
+            document.getElementById("totalPrice").textContent =
+                "€" + calculatePrice().toFixed(2);
+        }
+
+        /* Display messages */
+
+        function showMessage(message) {
+
+            document.getElementById("message").textContent =
+                message;
+        }
+
+        /* Get current burger */
+
+        function getBurger() {
+
+            return {
+                name: document.getElementById("burgerName")
+                    .value.trim() || "My Custom Burger",
+
+                ingredients: { ...quantities },
+
+                price: calculatePrice()
+            };
+        }
+
+        /* Save burger */
+
+        function saveBurger() {
+
+            const burger = getBurger();
+
+            try {
+
+                localStorage.setItem(
+                    "savedBurger",
+                    JSON.stringify(burger)
+                );
+
+                showMessage(
+                    burger.name + " has been saved successfully!"
+                );
+
+            } catch (error) {
+
+                showMessage("Browser storage is unavailable.");
+
+            }
+        }
+
+        /* Restore a burger safely */
+
+        function restoreBurger(burger) {
+
+            if (!burger || !burger.ingredients) {
+                throw new Error("Invalid burger");
+            }
+
+            ingredients.forEach(item => {
+
+                const amount = Number(
+                    burger.ingredients[item.id]
+                );
+
+                quantities[item.id] = Number.isFinite(amount)
+                    ? Math.max(0, Math.min(5, Math.floor(amount)))
+                    : 0;
+
+            });
+
+            document.getElementById("burgerName").value =
+                String(burger.name || "").slice(0, 50);
+
+            renderBurger();
+            renderIngredients();
+        }
+
+        /* Load saved burger */
+
+        function loadBurger(silent = false) {
+
+            try {
+
+                const saved = localStorage.getItem("savedBurger");
+
+                if (!saved) {
+
+                    if (!silent) {
+                        showMessage("You haven't saved a burger yet.");
+                    }
+
+                    return;
+                }
+
+                restoreBurger(JSON.parse(saved));
+
+                showMessage("Welcome back! Your burger is ready.");
+
+            } catch (error) {
+
+                showMessage("The saved burger could not be loaded.");
+
+            }
+        }
+
+        /* Reset burger */
+
+        function resetBurger() {
+
+            ingredients.forEach(item => {
+                quantities[item.id] = 0;
+            });
+
+            document.getElementById("burgerName").value = "";
+
+            renderBurger();
+            renderIngredients();
+
+            showMessage("Start creating your new burger!");
+        }
+
+        /* Generate shareable URL */
+
+        function createShareLink() {
+
+            const burger = getBurger();
+
+            const url = new URL(window.location.href);
+
+            url.search = "";
+            url.hash = "";
+
+            url.searchParams.set(
+                "burger",
+                JSON.stringify(burger)
+            );
+
+            return url.toString();
+        }
+
+        /* Copy link */
+
+        async function copyLink() {
+
+            const link = createShareLink();
+
+            try {
+
+                await navigator.clipboard.writeText(link);
+
+                showMessage("Your burger link has been copied!");
+
+            } catch (error) {
+
+                const field = document.getElementById("shareLink");
+
+                field.hidden = false;
+                field.value = link;
+                field.select();
+
+                showMessage("Copy the selected link to share your burger.");
+
+            }
+        }
+
+        /* Share burger */
+
+        async function shareBurger() {
+
+            const burger = getBurger();
+
+            if (navigator.share) {
+
+                try {
+
+                    await navigator.share({
+                        title: burger.name,
+                        text: "Check out my custom Cheeeese Burger!",
+                        url: createShareLink()
+                    });
+
+                    showMessage("Burger shared!");
+
+                } catch (error) {
+
+                    if (error.name !== "AbortError") {
+                        copyLink();
+                    }
+
+                }
+
+            } else {
+
+                copyLink();
+
+            }
+        }
+
+        /* Load burger from shared URL */
+
+        function loadSharedBurger() {
+
+            const params = new URLSearchParams(
+                window.location.search
+            );
+
+            const shared = params.get("burger");
+
+            if (!shared) {
+                return false;
+            }
+
+            try {
+
+                restoreBurger(JSON.parse(shared));
+
+                showMessage("Shared burger loaded! Make it your own.");
+
+                return true;
+
+            } catch (error) {
+
+                showMessage("This burger link is invalid.");
+
+                return false;
+
+            }
+        }
+
+        /* Shopping cart */
+
+        function getCart() {
+
+            try {
+
+                const cart = JSON.parse(
+                    localStorage.getItem("cart") || "[]"
+                );
+
+                return Array.isArray(cart) ? cart : [];
+
+            } catch (error) {
+
+                return [];
+
+            }
+        }
+
+        function addToCart() {
+
+            const burger = getBurger();
+
+            const cart = getCart();
+
+            cart.push({
+                id: Date.now(),
+                name: burger.name,
+                ingredients: burger.ingredients,
+                price: burger.price,
+                quantity: 1,
+                type: "custom-burger"
+            });
+
+            try {
+
+                localStorage.setItem(
+                    "cart",
+                    JSON.stringify(cart)
+                );
+
+                updateCartCount();
+
+                showMessage(
+                    burger.name + " has been added to your cart!"
+                );
+
+            } catch (error) {
+
+                showMessage("Unable to save the cart.");
+
+            }
+        }
+
+        function updateCartCount() {
+
+            const cart = getCart();
+
+            document.getElementById("cartCount").textContent =
+                cart.reduce(
+                    (total, item) => total + (Number(item.quantity) || 1),
+                    0
+                );
+        }
+
+        /* Initialise website */
+
+        renderBurger();
+        renderIngredients();
+        updateCartCount();
+
+        if (!loadSharedBurger()) {
+            loadBurger(true);
+        }
+
+        const pageParams = new URLSearchParams(
+            window.location.search
+        );
+
+        if (pageParams.get("embedded") === "true") {
+            document.querySelector("nav").style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>
